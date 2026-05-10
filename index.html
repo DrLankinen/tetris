@@ -16,32 +16,71 @@
         </p>
       </section>
 
-      <section class="game-card" aria-label="Tetris game">
-        <div class="board-wrap">
-          <canvas id="board" width="300" height="600" aria-label="Tetris board"></canvas>
-          <div id="overlay" class="overlay hidden" aria-live="polite"></div>
+      <section class="game-card" aria-label="Two player Tetris game">
+        <div class="boards">
+          <article class="player-board" aria-labelledby="player-one-title">
+            <h2 id="player-one-title">Player 1</h2>
+            <div class="board-wrap">
+              <canvas id="board-one" width="300" height="600" aria-label="Player 1 Tetris board"></canvas>
+              <div id="overlay-one" class="overlay hidden" aria-live="polite"></div>
+            </div>
+          </article>
+
+          <article class="player-board" aria-labelledby="player-two-title">
+            <h2 id="player-two-title">Player 2</h2>
+            <div class="board-wrap">
+              <canvas id="board-two" width="300" height="600" aria-label="Player 2 Tetris board"></canvas>
+              <div id="overlay-two" class="overlay hidden" aria-live="polite"></div>
+            </div>
+          </article>
         </div>
 
         <aside class="panel" aria-label="Game information and controls">
-          <div class="next-card">
-            <span class="label">Next</span>
-            <canvas id="next" width="120" height="120" aria-label="Next tetromino"></canvas>
+          <div class="next-grid">
+            <div class="next-card">
+              <span class="label">P1 Next</span>
+              <canvas id="next-one" width="120" height="120" aria-label="Player 1 next tetromino"></canvas>
+            </div>
+
+            <div class="next-card">
+              <span class="label">P2 Next</span>
+              <canvas id="next-two" width="120" height="120" aria-label="Player 2 next tetromino"></canvas>
+            </div>
           </div>
 
-          <dl class="stats">
-            <div>
-              <dt>Score</dt>
-              <dd id="score">0</dd>
-            </div>
-            <div>
-              <dt>Lines</dt>
-              <dd id="lines">0</dd>
-            </div>
-            <div>
-              <dt>Level</dt>
-              <dd id="level">1</dd>
-            </div>
-          </dl>
+          <div class="stats-grid">
+            <dl class="stats" aria-label="Player 1 stats">
+              <div class="stats-heading">Player 1</div>
+              <div>
+                <dt>Score</dt>
+                <dd id="score-one">0</dd>
+              </div>
+              <div>
+                <dt>Lines</dt>
+                <dd id="lines-one">0</dd>
+              </div>
+              <div>
+                <dt>Level</dt>
+                <dd id="level-one">1</dd>
+              </div>
+            </dl>
+
+            <dl class="stats" aria-label="Player 2 stats">
+              <div class="stats-heading">Player 2</div>
+              <div>
+                <dt>Score</dt>
+                <dd id="score-two">0</dd>
+              </div>
+              <div>
+                <dt>Lines</dt>
+                <dd id="lines-two">0</dd>
+              </div>
+              <div>
+                <dt>Level</dt>
+                <dd id="level-two">1</dd>
+              </div>
+            </dl>
+          </div>
 
           <div class="actions">
             <button id="start" type="button">Start</button>
@@ -51,11 +90,16 @@
 
           <div class="controls">
             <h2>Controls</h2>
+            <p><strong>Player 1</strong></p>
             <p><kbd>←</kbd><kbd>→</kbd> Move</p>
             <p><kbd>↓</kbd> Soft drop</p>
             <p><kbd>↑</kbd> or <kbd>X</kbd> Rotate</p>
             <p><kbd>Z</kbd> Rotate back</p>
             <p><kbd>Space</kbd> Hard drop</p>
+            <p><strong>Player 2</strong></p>
+            <p><kbd>F</kbd><kbd>H</kbd> Move</p>
+            <p><kbd>G</kbd> Soft drop</p>
+            <p><kbd>T</kbd> Rotate</p>
             <p><kbd>P</kbd> Pause</p>
           </div>
         </aside>
