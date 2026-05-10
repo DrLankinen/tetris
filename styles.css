@@ -35,6 +35,34 @@ body {
   padding: 42px 0;
 }
 
+.site-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.site-nav a,
+.button-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  background: rgba(17, 24, 45, 0.62);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.site-nav a[aria-current="page"],
+.button-link {
+  color: #08101f;
+  background: var(--accent);
+  border-color: transparent;
+}
+
 .hero {
   max-width: 720px;
   margin-bottom: 28px;
@@ -209,6 +237,37 @@ button:nth-child(3) {
   padding: 20px;
 }
 
+.about-shell {
+  max-width: 880px;
+}
+
+.about-card {
+  max-width: 720px;
+  padding: clamp(24px, 5vw, 42px);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.about-card h2 {
+  margin: 0 0 14px;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.about-card p {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.about-card .button-link {
+  margin-top: 8px;
+}
+
 .controls h2 {
   margin: 0 0 14px;
   font-size: 1rem;
@@ -240,6 +299,16 @@ kbd {
   .shell {
     width: min(100% - 20px, 430px);
     padding: 22px 0;
+  }
+
+  .site-nav {
+    justify-content: stretch;
+    margin-bottom: 22px;
+  }
+
+  .site-nav a {
+    flex: 1;
+    justify-content: center;
   }
 
   .game-card {
