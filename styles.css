@@ -35,6 +35,31 @@ body {
   padding: 42px 0;
 }
 
+.top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-bottom: 34px;
+}
+
+.top-nav a {
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  background: rgba(17, 24, 45, 0.64);
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.top-nav a[aria-current="page"] {
+  color: #08101f;
+  background: var(--accent);
+  border-color: transparent;
+}
+
 .hero {
   max-width: 720px;
   margin-bottom: 28px;
@@ -62,6 +87,56 @@ h1 {
   color: var(--muted);
   font-size: clamp(1rem, 2vw, 1.18rem);
   line-height: 1.55;
+}
+
+.instructions-hero h1 {
+  max-width: 920px;
+}
+
+.instructions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.instruction-card {
+  min-height: 100%;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--panel);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.22);
+}
+
+.instruction-card h2 {
+  margin: 0 0 12px;
+  font-size: 1.08rem;
+}
+
+.instruction-card p,
+.instruction-card li {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.instruction-card p {
+  margin: 0;
+}
+
+.instruction-card p + p {
+  margin-top: 10px;
+}
+
+.instruction-card ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.instruction-card kbd {
+  display: inline-block;
+  margin-right: 6px;
 }
 
 .game-card {
@@ -242,7 +317,13 @@ kbd {
     padding: 22px 0;
   }
 
-  .game-card {
+  .top-nav {
+    justify-content: flex-start;
+    margin-bottom: 24px;
+  }
+
+  .game-card,
+  .instructions-grid {
     grid-template-columns: 1fr;
   }
 
