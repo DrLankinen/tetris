@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Tetris</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero" aria-labelledby="game-title">
+        <p class="eyebrow">Classic block puzzle</p>
+        <h1 id="game-title">Web Tetris</h1>
+        <p class="intro">
+          Clear lines, stack cleanly, and keep the well open as the speed climbs.
+        </p>
+      </section>
+
+      <section class="game-card" aria-label="Tetris game">
+        <div class="board-wrap">
+          <canvas id="board" width="300" height="600" aria-label="Tetris board"></canvas>
+          <div id="overlay" class="overlay hidden" aria-live="polite"></div>
+        </div>
+
+        <aside class="panel" aria-label="Game information and controls">
+          <div class="next-card">
+            <span class="label">Next</span>
+            <canvas id="next" width="120" height="120" aria-label="Next tetromino"></canvas>
+          </div>
+
+          <dl class="stats">
+            <div>
+              <dt>Score</dt>
+              <dd id="score">0</dd>
+            </div>
+            <div>
+              <dt>Lines</dt>
+              <dd id="lines">0</dd>
+            </div>
+            <div>
+              <dt>Level</dt>
+              <dd id="level">1</dd>
+            </div>
+          </dl>
+
+          <div class="actions">
+            <button id="start" type="button">Start</button>
+            <button id="pause" type="button">Pause</button>
+            <button id="restart" type="button">Restart</button>
+          </div>
+
+          <div class="controls">
+            <h2>Controls</h2>
+            <p><kbd>←</kbd><kbd>→</kbd> Move</p>
+            <p><kbd>↓</kbd> Soft drop</p>
+            <p><kbd>↑</kbd> or <kbd>X</kbd> Rotate</p>
+            <p><kbd>Z</kbd> Rotate back</p>
+            <p><kbd>Space</kbd> Hard drop</p>
+            <p><kbd>P</kbd> Pause</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
