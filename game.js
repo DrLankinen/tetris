@@ -3,14 +3,33 @@ const ROWS = 20;
 const BLOCK = 30;
 const NEXT_BLOCK = 24;
 
-const COLORS = {
-  I: "#66e8ff",
-  J: "#6b8cff",
-  L: "#ffad5c",
-  O: "#ffdb5c",
-  S: "#69e58f",
-  T: "#c07cff",
-  Z: "#ff637d",
+const THEMES = {
+  classic: {
+    boardBackground: "#070b15",
+    gridLine: "rgba(255, 255, 255, 0.055)",
+    colors: {
+      I: "#66e8ff",
+      J: "#6b8cff",
+      L: "#ffad5c",
+      O: "#ffdb5c",
+      S: "#69e58f",
+      T: "#c07cff",
+      Z: "#ff637d",
+    },
+  },
+  blue: {
+    boardBackground: "#031124",
+    gridLine: "rgba(120, 212, 255, 0.12)",
+    colors: {
+      I: "#9be8ff",
+      J: "#4aa3ff",
+      L: "#2f8dff",
+      O: "#6ec8ff",
+      S: "#1d6fe8",
+      T: "#86a8ff",
+      Z: "#0f52ba",
+    },
+  },
 };
 
 const SHAPES = {
@@ -44,6 +63,7 @@ const SHAPES = {
 const startButton = document.querySelector("#start");
 const pauseButton = document.querySelector("#pause");
 const restartButton = document.querySelector("#restart");
+const blueModeButton = document.querySelector("#blue-mode");
 
 const players = [
   createPlayer({
@@ -70,6 +90,7 @@ let lastTime = 0;
 let animationId = null;
 let running = false;
 let paused = false;
+let blueMode = false;
 
 players.forEach((player) => {
   draw(player);
@@ -84,6 +105,7 @@ startButton.addEventListener("click", () => {
 
 pauseButton.addEventListener("click", togglePause);
 restartButton.addEventListener("click", startGame);
+blueModeButton.addEventListener("click", toggleBlueMode);
 
 document.addEventListener("keydown", (event) => {
   const key = event.key.toLowerCase();
@@ -204,6 +226,18 @@ function togglePause() {
   });
   lastTime = performance.now();
   loop(lastTime);
+}
+
+function toggleBlueMode() {
+  blueMode = !blueMode;
+  document.body.classList.toggle("blue-mode", blueMode);
+  blueModeButton.textContent = blueMode ? "Blue Mode: On" : "Blue Mode: Off";
+  blueModeButton.setAttribute("aria-pressed", String(blueMode));
+
+  players.forEach((player) => {
+    draw(player);
+    drawNext(player);
+  });
 }
 
 function createBoard() {
@@ -406,6 +440,10 @@ function canControl(player) {
   return Boolean(player.activePiece) && !player.gameOver;
 }
 
+function getTheme() {
+  return blueMode ? THEMES.blue : THEMES.classic;
+}
+
 function draw(player) {
   const { boardContext, boardCanvas } = player;
   boardContext.clearRect(0, 0, boardCanvas.width, boardCanvas.height);
@@ -414,7 +452,7 @@ function draw(player) {
   for (let y = 0; y < ROWS; y += 1) {
     for (let x = 0; x < COLS; x += 1) {
       const type = player.board[y][x];
-      if (type) drawBlock(boardContext, x, y, COLORS[type], BLOCK);
+      if (type) drawBlock(boardContext, x, y, getTheme().colors[type], BLOCK);
     }
   }
 
@@ -452,7 +490,13 @@ function drawNext(player) {
   for (let y = 0; y < matrix.length; y += 1) {
     for (let x = 0; x < matrix[y].length; x += 1) {
       if (matrix[y][x]) {
-        drawBlock(nextContext, offsetX + x, offsetY + y, COLORS[nextPiece.type], NEXT_BLOCK);
+        drawBlock(
+          nextContext,
+          offsetX + x,
+          offsetY + y,
+          getTheme().colors[nextPiece.type],
+          NEXT_BLOCK,
+        );
       }
     }
   }
@@ -462,7 +506,7 @@ function drawPiece(context, piece, size) {
   for (let y = 0; y < piece.matrix.length; y += 1) {
     for (let x = 0; x < piece.matrix[y].length; x += 1) {
       if (piece.matrix[y][x]) {
-        drawBlock(context, piece.x + x, piece.y + y, COLORS[piece.type], size);
+        drawBlock(context, piece.x + x, piece.y + y, getTheme().colors[piece.type], size);
       }
     }
   }
@@ -484,9 +528,11 @@ function drawBlock(context, x, y, color, size) {
 }
 
 function drawGrid(context, cols, rows, size) {
-  context.fillStyle = "#070b15";
+  const theme = getTheme();
+
+  context.fillStyle = theme.boardBackground;
   context.fillRect(0, 0, cols * size, rows * size);
-  context.strokeStyle = "rgba(255, 255, 255, 0.055)";
+  context.strokeStyle = theme.gridLine;
   context.lineWidth = 1;
 
   for (let x = 0; x <= cols; x += 1) {
