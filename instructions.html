@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How Tetris Works | Web Tetris</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="index.html">Play</a>
+        <a href="instructions.html" aria-current="page">Instructions</a>
+      </nav>
+
+      <section class="hero instructions-hero" aria-labelledby="instructions-title">
+        <p class="eyebrow">How to play</p>
+        <h1 id="instructions-title">Tetris Instructions</h1>
+        <p class="intro">
+          Guide falling tetrominoes into complete horizontal lines. Clearing lines scores points,
+          increases your level, and makes the pieces fall faster.
+        </p>
+      </section>
+
+      <section class="instructions-grid" aria-label="Tetris instructions">
+        <article class="instruction-card">
+          <h2>The Goal</h2>
+          <p>
+            Keep the stack from reaching the top of the board. Each piece locks into place when it
+            lands, and the game ends when a new piece cannot spawn.
+          </p>
+        </article>
+
+        <article class="instruction-card">
+          <h2>Pieces</h2>
+          <p>
+            Seven tetromino shapes appear one at a time: I, J, L, O, S, T, and Z. Use the preview
+            box to plan around the next piece before it enters the board.
+          </p>
+        </article>
+
+        <article class="instruction-card">
+          <h2>Clearing Lines</h2>
+          <p>
+            Fill every cell in a horizontal row to clear it. Cleared rows disappear, everything
+            above drops down, and clearing multiple rows at once earns more points.
+          </p>
+        </article>
+
+        <article class="instruction-card">
+          <h2>Scoring</h2>
+          <ul>
+            <li>Soft drop: 1 point per cell moved down.</li>
+            <li>Hard drop: 2 points per cell dropped.</li>
+            <li>One line: 100 points times the current level.</li>
+            <li>Two lines: 300 points times the current level.</li>
+            <li>Three lines: 500 points times the current level.</li>
+            <li>Four lines: 800 points times the current level.</li>
+          </ul>
+        </article>
+
+        <article class="instruction-card">
+          <h2>Levels</h2>
+          <p>
+            Your level increases after every 10 total cleared lines. Higher levels shorten the drop
+            interval, so pieces fall faster and decisions become tighter.
+          </p>
+        </article>
+
+        <article class="instruction-card">
+          <h2>Controls</h2>
+          <p><kbd>←</kbd><kbd>→</kbd> Move left or right</p>
+          <p><kbd>↓</kbd> Soft drop</p>
+          <p><kbd>↑</kbd> or <kbd>X</kbd> Rotate clockwise</p>
+          <p><kbd>Z</kbd> Rotate counterclockwise</p>
+          <p><kbd>Space</kbd> Hard drop</p>
+          <p><kbd>P</kbd> Pause or resume</p>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
