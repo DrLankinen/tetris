@@ -88,6 +88,16 @@ h1 {
   line-height: 1.55;
 }
 
+a {
+  color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  color: var(--accent-2);
+}
+
 .game-card {
   display: grid;
   grid-template-columns: minmax(580px, 1fr) minmax(280px, 360px);
@@ -310,6 +320,49 @@ kbd {
   font-size: 0.84rem;
   font-weight: 800;
   text-align: center;
+}
+
+.site-footer {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.info-shell {
+  max-width: 840px;
+}
+
+.back-link {
+  display: inline-flex;
+  margin-bottom: 28px;
+  font-weight: 800;
+}
+
+.info-card {
+  display: grid;
+  gap: 14px;
+  padding: clamp(22px, 5vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.info-card h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 3vw, 1.7rem);
+}
+
+.info-card h2:not(:first-child) {
+  margin-top: 14px;
+}
+
+.info-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
 @media (max-width: 760px) {
